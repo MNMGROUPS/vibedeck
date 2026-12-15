@@ -8,7 +8,7 @@ import java.time.Instant
 private val ReleaseJson = Json { ignoreUnknownKeys = true }
 private const val SHA256_PREFIX = "sha256:"
 private const val APK_SUFFIX = ".apk"
-private val NightlyApk = Regex("""flow-nightly-(\d+)\.apk""", RegexOption.IGNORE_CASE)
+private val NightlyApk = Regex("""(?:flow|vibedeck)-nightly-(\d+)\.apk""", RegexOption.IGNORE_CASE)
 private val KnownAbis = listOf("arm64-v8a", "armeabi-v7a", "x86_64", "x86")
 
 private fun matchesAbi(
@@ -30,7 +30,7 @@ private fun isUniversalApk(assetName: String): Boolean {
     if (!lower.endsWith(".apk")) return false
     if (lower.contains("foss") || lower.contains("nightly")) return false
     if (lower.contains("universal")) return true
-    if (lower == "flow.apk" || lower == "opentube.apk") return true
+    if (lower == "flow.apk" || lower == "opentube.apk" || lower == "vibedeck.apk") return true
     return KnownAbis.none { matchesAbi(lower, it) }
 }
 

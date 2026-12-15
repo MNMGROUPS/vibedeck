@@ -26,9 +26,10 @@ internal object AboutIndex {
     val github = entry("github", R.string.github_label, R.string.section_contact, R.string.github_subtitle)
     val creator = entry("creator", R.string.about_creator, R.string.section_contact, R.string.about_creator_name)
     val license = entry("license", R.string.about_license, R.string.section_legal, R.string.about_license_name)
+    val upstream = entry("upstream", R.string.about_upstream_title, R.string.section_legal, R.string.about_upstream_credit)
     val newPipe = entry("newpipe", R.string.newpipe_extractor_title, R.string.section_legal, R.string.newpipe_extractor_credit)
     val notices = entry("notices", R.string.about_notices, R.string.section_legal, R.string.about_notices_summary)
     val deviceInfo = entry("device_info", R.string.about_device_info, R.string.section_device)
 
-    val all = listOf(changelog, website, github, creator, license, newPipe, notices, deviceInfo)
+    val all = listOf(changelog, website, github, creator, license, upstream, newPipe, notices, deviceInfo)
 }

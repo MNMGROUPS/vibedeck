@@ -67,6 +67,7 @@ class PaletteColorsTest {
     @Test
     fun `the palettes Android keeps meet contrast minimums in both styles`() {
         listOf(
+            ThemeMode.DARK,
             ThemeMode.OCEAN_BLUE,
             ThemeMode.GUNMETAL,
             ThemeMode.COSMIC_VOID,

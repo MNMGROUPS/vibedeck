@@ -68,7 +68,7 @@ import java.time.format.FormatStyle
 
 private const val TAG = "ChangelogSheet"
 private const val CHANGELOG_DIR = "changelog"
-private const val RELEASES_URL = "https://github.com/Masthan008/OpenTube/releases"
+private const val RELEASES_URL = "https://github.com/MNMGROUPS/vibedeck/releases"
 
 private val ListPadding = 16.dp
 private val RowPadding = 16.dp
@@ -153,19 +153,21 @@ internal fun ChangelogSheet(onDismiss: () -> Unit) {
                             },
                         )
                     }
-                    item(key = "all_releases") {
-                        FilledTonalButton(
-                            onClick = { runCatching { uriHandler.openUri(RELEASES_URL) } },
-                            modifier = Modifier.fillMaxWidth().padding(top = ListPadding),
-                            contentPadding = ButtonDefaults.ButtonWithIconContentPadding,
-                        ) {
-                            Icon(
-                                painterResource(R.drawable.ic_github),
-                                contentDescription = null,
-                                modifier = Modifier.size(ButtonDefaults.IconSize),
-                            )
-                            Box(Modifier.size(ButtonDefaults.IconSpacing))
-                            Text(stringResource(R.string.settings_changelog_all_releases))
+                    if (RELEASES_URL.isNotBlank()) {
+                        item(key = "all_releases") {
+                            FilledTonalButton(
+                                onClick = { runCatching { uriHandler.openUri(RELEASES_URL) } },
+                                modifier = Modifier.fillMaxWidth().padding(top = ListPadding),
+                                contentPadding = ButtonDefaults.ButtonWithIconContentPadding,
+                            ) {
+                                Icon(
+                                    painterResource(R.drawable.ic_github),
+                                    contentDescription = null,
+                                    modifier = Modifier.size(ButtonDefaults.IconSize),
+                                )
+                                Box(Modifier.size(ButtonDefaults.IconSpacing))
+                                Text(stringResource(R.string.settings_changelog_all_releases))
+                            }
                         }
                     }
                 }

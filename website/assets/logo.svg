@@ -1,12 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" width="108" height="108">
-  <defs>
-    <linearGradient id="otGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FF0033" />
-      <stop offset="100%" stop-color="#FF3355" />
-    </linearGradient>
-  </defs>
-  <!-- OpenTube "O" Ring -->
-  <path fill="url(#otGrad)" fill-rule="evenodd" d="M 54,18 A 36,36 0 1,0 54,90 A 36,36 0 1,0 54,18 Z M 54,26.5 A 27.5,27.5 0 1,1 54,81.5 A 27.5,27.5 0 1,1 54,26.5 Z" />
-  <!-- Play Triangle -->
-  <path fill="#FFFFFF" d="M 49,41 L 66.5,52.2 C 67.8,53.0 67.8,55.0 66.5,55.8 L 49,67.0 C 47.6,67.9 46,66.9 46,65.2 L 46,42.8 C 46,41.1 47.6,40.1 49,41 Z" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" width="108" height="108" role="img" aria-label="VIbedeck Logo">
+  <rect x="2" y="2" width="104" height="104" rx="26" fill="#0B0B0B" stroke="#B9A77C" stroke-opacity="0.45" stroke-width="2" />
+  <rect x="10" y="10" width="88" height="88" rx="20" fill="#151515" />
+  <!-- VIbedeck Sculpted Gold V -->
+  <path fill="#D6B15C" d="M28.5,35 L39.5,35 L52.8,63.5 L55.2,63.5 L68.5,35 L79.5,35 L58.5,77 L49.5,77 Z" />
+  <!-- VIbedeck Ivory Play Facet -->
+  <path fill="#F5F2EA" d="M50.0,33.3 L60.1,39.1 C61.0,39.6 61.0,40.4 60.1,40.9 L50.0,46.7 C49.1,47.2 48.2,46.6 48.2,45.6 L48.2,34.4 C48.2,33.4 49.1,32.8 50.0,33.3 Z" />
 </svg>

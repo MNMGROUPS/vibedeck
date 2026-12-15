@@ -24,6 +24,7 @@
 
     <style name="Theme.Flow.Starting.Light">
         <item name="windowSplashScreenBackground">@color/splash_background_light</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_fg_vibedeck_light</item>
     </style>
     <style name="Theme.Flow.Starting.Light.Play">
         <item name="windowSplashScreenAnimatedIcon">@drawable/ic_fg_flow_play</item>
@@ -87,12 +88,12 @@
 
     <!-- Material icons: launcher foreground over the icon tint, one base per icon. -->
     <style name="Theme.Flow.Starting.Material.Sky" parent="Theme.SplashScreen.IconBackground">
-        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_fg_vibedeck_light</item>
         <item name="windowSplashScreenIconBackgroundColor">@color/icon_bg_material_sky</item>
         <item name="postSplashScreenTheme">@style/Theme.Flow</item>
     </style>
     <style name="Theme.Flow.Starting.Material.Mint" parent="Theme.SplashScreen.IconBackground">
-        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_fg_vibedeck_light</item>
         <item name="windowSplashScreenIconBackgroundColor">@color/icon_bg_material_mint</item>
         <item name="postSplashScreenTheme">@style/Theme.Flow</item>
     </style>

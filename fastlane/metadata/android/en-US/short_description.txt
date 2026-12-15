@@ -1,1 +1,1 @@
-Privacy-respecting YouTube and Music client with local recommendations.
+VIbedeck — Your Entertainment. Your World. Privacy-respecting video and music streaming.

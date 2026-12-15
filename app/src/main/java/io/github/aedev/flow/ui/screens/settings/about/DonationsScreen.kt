@@ -36,6 +36,7 @@ import io.github.aedev.flow.ui.components.donation.CryptoWallet
 import io.github.aedev.flow.ui.components.donation.DonationWallets
 import io.github.aedev.flow.ui.components.donation.OPEN_COLLECTIVE_URL
 import io.github.aedev.flow.ui.components.donation.PATREON_URL
+import io.github.aedev.flow.ui.components.donation.UPSTREAM_SPONSOR_URL
 import io.github.aedev.flow.ui.components.settings.SettingsPage
 import io.github.aedev.flow.utils.copyPlainText
 import kotlinx.coroutines.launch
@@ -82,33 +83,50 @@ fun DonationsScreen(onNavigateBack: () -> Unit) {
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = TextAlign.Center,
                 )
-                Button(
-                    onClick = { runCatching { uriHandler.openUri(OPEN_COLLECTIVE_URL) } },
-                    modifier = Modifier.fillMaxWidth(),
-                    contentPadding = ButtonDefaults.ButtonWithIconContentPadding,
-                ) {
-                    Icon(IconOpenCollective, contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))
-                    Spacer(Modifier.size(ButtonDefaults.IconSpacing))
-                    Text(stringResource(R.string.support_flow_open_collective))
+                if (OPEN_COLLECTIVE_URL.isNotBlank()) {
+                    Button(
+                        onClick = { runCatching { uriHandler.openUri(OPEN_COLLECTIVE_URL) } },
+                        modifier = Modifier.fillMaxWidth(),
+                        contentPadding = ButtonDefaults.ButtonWithIconContentPadding,
+                    ) {
+                        Icon(IconOpenCollective, contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))
+                        Spacer(Modifier.size(ButtonDefaults.IconSpacing))
+                        Text(stringResource(R.string.support_flow_open_collective))
+                    }
                 }
-                FilledTonalButton(
-                    onClick = { runCatching { uriHandler.openUri(PATREON_URL) } },
-                    modifier = Modifier.fillMaxWidth(),
-                    contentPadding = ButtonDefaults.ButtonWithIconContentPadding,
-                ) {
-                    Icon(IconPatreon, contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))
-                    Spacer(Modifier.size(ButtonDefaults.IconSpacing))
-                    Text(stringResource(R.string.support_flow_patreon))
+                if (PATREON_URL.isNotBlank()) {
+                    FilledTonalButton(
+                        onClick = { runCatching { uriHandler.openUri(PATREON_URL) } },
+                        modifier = Modifier.fillMaxWidth(),
+                        contentPadding = ButtonDefaults.ButtonWithIconContentPadding,
+                    ) {
+                        Icon(IconPatreon, contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))
+                        Spacer(Modifier.size(ButtonDefaults.IconSpacing))
+                        Text(stringResource(R.string.support_flow_patreon))
+                    }
+                }
+                if (UPSTREAM_SPONSOR_URL.isNotBlank()) {
+                    FilledTonalButton(
+                        onClick = { runCatching { uriHandler.openUri(UPSTREAM_SPONSOR_URL) } },
+                        modifier = Modifier.fillMaxWidth(),
+                        contentPadding = ButtonDefaults.ButtonWithIconContentPadding,
+                    ) {
+                        Icon(Icons.Outlined.VolunteerActivism, contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))
+                        Spacer(Modifier.size(ButtonDefaults.IconSpacing))
+                        Text(stringResource(R.string.support_upstream_author))
+                    }
                 }
             }
         }
-        group(key = "donations.crypto", header = R.string.donations_cryptocurrency, footer = R.string.thank_you_support_message) {
-            DonationWallets.forEach { wallet ->
-                row("donations.${wallet.ticker}") { shape ->
-                    WalletRow(wallet, shape, clipLabel) {
-                        scope.launch {
-                            clipboard.copyPlainText(clipLabel, wallet.address)
-                            snackbarHostState.showSnackbar(copiedMessage)
+        if (DonationWallets.isNotEmpty()) {
+            group(key = "donations.crypto", header = R.string.donations_cryptocurrency, footer = R.string.thank_you_support_message) {
+                DonationWallets.forEach { wallet ->
+                    row("donations.${wallet.ticker}") { shape ->
+                        WalletRow(wallet, shape, clipLabel) {
+                            scope.launch {
+                                clipboard.copyPlainText(clipLabel, wallet.address)
+                                snackbarHostState.showSnackbar(copiedMessage)
+                            }
                         }
                     }
                 }

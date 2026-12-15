@@ -78,6 +78,8 @@ internal fun ApplyStatusBarStyle(
             isMusicPlayerImmersive && musicPlayerOnThemeSurface && !isDarkTheme && !isFullscreen && !isShortsPlayer
         insetsController.isAppearanceLightStatusBars =
             (!isDarkTheme && !coveredByDarkSurface) || musicImmersiveOnLightSurface
+        insetsController.isAppearanceLightNavigationBars =
+            !isDarkTheme && !isFullscreen && !isShortsPlayer && !videoPlayerExpanded
     }
 }
 

@@ -7,8 +7,8 @@ receive backported patches.
 
 | Version | Supported |
 | ------- | --------- |
-| 3.1.x   | ✅ |
-| < 3.1.0 | ❌ |
+| 3.3.x   | ✅ |
+| < 3.3.0 | ❌ |
 
 Always update to the newest release before reporting a security issue.
 
@@ -17,7 +17,8 @@ Always update to the newest release before reporting a security issue.
 **Do not report security vulnerabilities through public GitHub issues.**
 
 Report privately through
-[GitHub Security Advisories](https://github.com/Masthan008/OpenTube/security/advisories/new).
+[GitHub Security Advisories](https://github.com/MNMGROUPS/vibedeck/security/advisories/new)
+(do not submit VIbedeck-specific fork reports to upstream OpenTube).
 
 Please include:
 
@@ -34,12 +35,12 @@ Please do not disclose the issue publicly until a fix has shipped.
 
 ## Verifying release APKs
 
-Official OpenTube builds are signed with a release key. Verify a downloaded APK with the Android SDK build tools:
+Signed VIbedeck release builds (`com.vibedeck.app`) can be verified with the Android SDK build tools:
 
 ```bash
-apksigner verify --print-certs opentube-github-release.apk
+apksigner verify --print-certs vibedeck-github-release.apk
 ```
 
-Official distribution channels are the
-[GitHub Releases page](https://github.com/Masthan008/OpenTube/releases). Builds
-obtained anywhere else are unverified.
+Official distribution channels are published on
+[GitHub Releases](https://github.com/MNMGROUPS/vibedeck/releases). Avoid installing
+unverified third-party APKs.

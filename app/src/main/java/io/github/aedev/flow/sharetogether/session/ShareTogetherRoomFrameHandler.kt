@@ -43,7 +43,7 @@ internal class ShareTogetherRoomFrameHandler(
                         val sysMsg =
                             RoomChatMessage(
                                 senderId = "system",
-                                senderName = "OpenTube",
+                                senderName = "VIbedeck",
                                 text = "${newMember.name} joined the room",
                                 isSystem = true,
                             )
@@ -154,7 +154,7 @@ internal class ShareTogetherRoomFrameHandler(
                         val sysMsg =
                             RoomChatMessage(
                                 senderId = "system",
-                                senderName = "OpenTube",
+                                senderName = "VIbedeck",
                                 text = "${leavingMember.name} left the room",
                                 isSystem = true,
                             )

@@ -3,109 +3,558 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>OpenTube — Privacy-First YouTube & Music Client</title>
-  <meta name="description" content="OpenTube is a modern, privacy-respecting YouTube and YouTube Music client for Android with on-device smart recommendations. Free, open-source, and zero tracking.">
+  <meta name="theme-color" content="#0B0B0B">
+  <title>VIbedeck — Your Entertainment. Your World.</title>
+  <meta name="description" content="VIbedeck is a privacy-first video and music streaming platform engineered in black and gold. Ad-free, open source (GPL-3.0), with on-device recommendations, synced lyrics, and offline downloads.">
   <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="icon" type="image/png" href="assets/logo.png">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-  <header>
+  <header class="site-header">
     <div class="container nav-wrapper">
-      <a href="#" class="brand">
-        <img src="assets/logo.svg" alt="OpenTube Logo">
-        <span>OpenTube</span>
+      <a href="#top" class="brand" aria-label="VIbedeck home">
+        <img src="assets/logo.svg" alt="VIbedeck emblem" width="38" height="38">
+        <span class="brand-text">
+          <span class="brand-name">VIbedeck</span>
+          <span class="brand-sub">Your Entertainment. Your World.</span>
+        </span>
       </a>
-      <nav class="nav-links">
+
+      <button
+        type="button"
+        class="nav-toggle"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+        aria-label="Toggle navigation menu"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="4" y1="7" x2="20" y2="7"></line>
+          <line x1="4" y1="12" x2="20" y2="12"></line>
+          <line x1="4" y1="17" x2="20" y2="17"></line>
+        </svg>
+      </button>
+
+      <nav id="primary-nav" class="nav-links" aria-label="Primary navigation">
+        <a href="#platforms">Platforms</a>
         <a href="#features">Features</a>
-        <a href="https://github.com/Masthan008/OpenTube" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://github.com/Masthan008/OpenTube/releases/latest" class="btn-primary" style="padding: 8px 16px; font-size: 0.9rem;">Download</a>
+        <a href="#screenshots">Screenshots</a>
+        <a href="#faq">FAQ</a>
+        <a href="https://github.com/MNMGROUPS/vibedeck" target="_blank" rel="noopener">GitHub</a>
+        <a href="#download" class="btn btn-primary btn-sm">Get VIbedeck</a>
       </nav>
     </div>
   </header>
 
-  <main>
+  <main id="top">
     <section class="hero">
-      <div class="container">
-        <div class="hero-badge">✨ 100% Free & Open Source (GPLv3)</div>
-        <h1>Stream Without Tracking.<br>Welcome to <span>OpenTube</span>.</h1>
-        <p>A high-performance YouTube and YouTube Music client for Android with an on-device recommendation engine. No accounts needed, no telemetry, no surveillance.</p>
-        <div class="cta-group">
-          <a href="https://github.com/Masthan008/OpenTube/releases/latest" class="btn-primary">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-            Download Latest APK
-          </a>
-          <a href="https://github.com/Masthan008/OpenTube" class="btn-secondary" target="_blank" rel="noopener">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-            Star on GitHub
-          </a>
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">GPL-3.0 Open Source · Privacy-First</div>
+          <h1>VIbedeck</h1>
+          <p class="hero-tagline">Your Entertainment. Your World.</p>
+          <p class="hero-copy">
+            A refined video and music streaming platform engineered in black and gold.
+            Enjoy ad-free playback, word-by-word synced lyrics, offline downloads, and local-only recommendations without an account or tracking.
+          </p>
+          <div class="cta-group">
+            <a href="#download" class="btn btn-primary">Build &amp; Download</a>
+            <a href="https://github.com/MNMGROUPS/vibedeck" class="btn btn-secondary" target="_blank" rel="noopener">View on GitHub</a>
+            <a href="#screenshots" class="btn btn-secondary">Explore Interface</a>
+          </div>
+          <div class="hero-metrics">
+            <div>
+              <div class="metric-value">Zero Telemetry</div>
+              <div class="metric-label">Recommendations stay on your device</div>
+            </div>
+            <div>
+              <div class="metric-value">26 Themes</div>
+              <div class="metric-label">Black &amp; Gold default + custom builder</div>
+            </div>
+            <div>
+              <div class="metric-value">GPL-3.0</div>
+              <div class="metric-label">Transparent community source</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <figure class="device-frame">
+            <img src="assets/screenshots/Home.jpeg" alt="VIbedeck home feed preview" loading="eager">
+            <figcaption class="device-caption">
+              <span>Home Feed</span>
+              <span>On-device ranking</span>
+            </figcaption>
+          </figure>
+          <div class="device-stack">
+            <figure class="device-frame">
+              <img src="assets/screenshots/MusicPlayer.jpeg" alt="VIbedeck music player preview" loading="eager">
+              <figcaption class="device-caption">
+                <span>Music Player</span>
+                <span>Hi-Fi Deck</span>
+              </figcaption>
+            </figure>
+            <figure class="device-frame">
+              <img src="assets/screenshots/Lyrics.jpeg" alt="VIbedeck synchronized lyrics preview" loading="eager">
+              <figcaption class="device-caption">
+                <span>Live Lyrics</span>
+                <span>Synced playback</span>
+              </figcaption>
+            </figure>
+          </div>
         </div>
       </div>
     </section>
 
-    <section id="features" class="features">
+    <section id="platforms" class="section section-alt">
       <div class="container">
-        <div class="section-title">
-          <h2>Engineered for Audio and Video Freedom</h2>
-          <p>Everything you love about YouTube and YouTube Music without the friction.</p>
+        <div class="section-header">
+          <span class="section-kicker">Ecosystem</span>
+          <h2>Built Across Every Screen</h2>
+          <p>Consistent VIbedeck architecture across Android mobile, Android TV, and web documentation, with transparent status for every platform.</p>
         </div>
-        <div class="grid">
-          <div class="card">
-            <span class="card-icon">🏝️</span>
-            <h3>Origin Island & Capsule Player</h3>
-            <p>Floating dynamic status pill during music and video playback with live 3-bar audio wave visualizer, rotating vinyl disc, and quick controls. Optimized for Vivo OriginOS, Oppo ColorOS, and OnePlus.</p>
+        <div class="grid-3">
+          <article class="card">
+            <div class="card-top">
+              <span class="icon-badge" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
+              </span>
+              <span class="status-pill active">Active · Android &amp; TV</span>
+            </div>
+            <h3>VIbedeck Android</h3>
+            <p>Full-featured Material 3 streaming client (<span class="inline-code">com.vibedeck.app</span>) for phones, tablets, and Android TV with background audio, PiP, downloads, and SponsorBlock.</p>
+            <ul class="spec-list">
+              <li>Package ID: <span class="inline-code">com.vibedeck.app</span></li>
+              <li>Min Android 7.0 (API 24) · Target Android 15/16</li>
+              <li>Adaptive launcher icons &amp; Android TV banner</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <span class="icon-badge" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+              </span>
+              <span class="status-pill active">Active · Static Portal</span>
+            </div>
+            <h3>VIbedeck Web Portal</h3>
+            <p>Self-contained static showcase (<span class="inline-code">website/</span>) ready for Vercel or Netlify with relative paths, light runtime footprint, and verified build instructions.</p>
+            <ul class="spec-list">
+              <li>Zero external trackers or build-step bloat</li>
+              <li>Configured via <span class="inline-code">vercel.json</span> &amp; <span class="inline-code">netlify.toml</span></li>
+              <li>Relative URLs for portable hosting</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <span class="icon-badge" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+              </span>
+              <span class="status-pill">Not in Snapshot</span>
+            </div>
+            <h3>VIbedeck Desktop</h3>
+            <p>The desktop client workspace is not present in this repository snapshot. VIbedeck focuses first on delivering a verified Android APK and responsive web portal.</p>
+            <ul class="spec-list">
+              <li>Cross-device QR &amp; WebDAV sync remains active in Android</li>
+              <li>Theme JSON import preserved for custom palettes</li>
+              <li>No unbuilt or placeholder installers listed</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Capabilities</span>
+          <h2>Engineered Without Compromise</h2>
+          <p>Every streaming, music, personalization, and offline capability preserved and elevated under the VIbedeck black-and-gold design language.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <div class="icon-badge" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+            </div>
+            <h3>4K Video &amp; Background Audio</h3>
+            <p>Stream videos in up to 4K/8K with VP9 and AV1 codec selection, seamless Picture-in-Picture, and battery-friendly background playback.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon-badge" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>
+            </div>
+            <h3>Music Mode &amp; Synced Lyrics</h3>
+            <p>Dedicated music surface with queue management, equalizer controls, smooth sleep fade, and 8 dynamic lyric visualizers across multiple lyric sources.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon-badge" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a4 4 0 0 0-4 4v2H6a2 2 0 0 0-2 2v8a4 4 0 0 0 4 4h8a4 4 0 0 0 4-4v-8a2 2 0 0 0-2-2h-2V6a4 4 0 0 0-4-4z"></path></svg>
+            </div>
+            <h3>On-Device Taste Engine</h3>
+            <p>Local recommendation scoring discovers channels and music tailored to your taste on your phone alone — zero watch history uploads, plus Deep Mode pause.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon-badge" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"></line></svg>
+            </div>
+            <h3>SponsorBlock &amp; DeArrow</h3>
+            <p>Skip sponsored segments, intros, and outros automatically, clean up sensational thumbnails and titles with DeArrow, and filter unwanted AI content.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon-badge" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            </div>
+            <h3>Offline Media &amp; Recovery</h3>
+            <p>Save high-resolution videos and audio tracks directly to storage with SAF folder picking, multi-threaded downloads, and automatic local recovery.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon-badge" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5"></circle><circle cx="17.5" cy="10.5" r=".5"></circle><circle cx="8.5" cy="7.5" r=".5"></circle><circle cx="6.5" cy="12.5" r=".5"></circle><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"></path></svg>
+            </div>
+            <h3>26 Palettes &amp; Island Capsule</h3>
+            <p>Leads with VIbedeck Black &amp; Gold dark and champagne light themes while preserving all 25 existing palettes, Material You, custom JSON themes, and launcher icon styles.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="screenshots" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Interface</span>
+          <h2>Inside the Application</h2>
+          <p>Actual interface captures from the application repository (<span class="inline-code">Assets/</span>), showcasing the layout and feature depth carried forward into VIbedeck.</p>
+        </div>
+
+        <div class="gallery-controls">
+          <div class="filter-tabs" role="tablist" aria-label="Filter screenshots by area">
+            <button type="button" class="filter-tab is-active" data-filter="all">All (13)</button>
+            <button type="button" class="filter-tab" data-filter="video">Video &amp; Home</button>
+            <button type="button" class="filter-tab" data-filter="music">Music &amp; Lyrics</button>
+            <button type="button" class="filter-tab" data-filter="library">Library &amp; Taste</button>
           </div>
-          <div class="card">
-            <span class="card-icon">🚀</span>
-            <h3>OpenAnimation Launch Dive</h3>
-            <p>Cinematic startup portal with optical specular gleam and exponential zoom that smoothly dives from your splash screen straight into the app.</p>
-          </div>
-          <div class="card">
-            <span class="card-icon">🎤</span>
-            <h3>8 Dynamic Lyric Visualizers</h3>
-            <p>Word-by-word karaoke synchronization with customizable typography, glowing word pulse, Apple Music style dynamic waves, and kinetic bounce animations.</p>
-          </div>
-          <div class="card">
-            <span class="card-icon">🧠</span>
-            <h3>On-Device Intelligence</h3>
-            <p>Smart recommendations that run entirely on your phone. Discovers what you like without ever sending your watch history to a remote server.</p>
-          </div>
-          <div class="card">
-            <span class="card-icon">🎧</span>
-            <h3>Background & Picture-in-Picture</h3>
-            <p>Listen to audio with your screen turned off or keep watching videos in floating PiP mode while multitasking in other apps.</p>
-          </div>
-          <div class="card">
-            <span class="card-icon">🌙</span>
-            <h3>Smooth Sleep Fade</h3>
-            <p>Gentle 30-second volume attenuation before pausing playback, ensuring you drift off to sleep without abrupt audio cutoff.</p>
-          </div>
-          <div class="card">
-            <span class="card-icon">🚫</span>
-            <h3>SponsorBlock & DeArrow</h3>
-            <p>Automatically skips sponsored segments, intros, and self-promotion. Replaces clickbait thumbnails and titles with community alternatives.</p>
-          </div>
-          <div class="card">
-            <span class="card-icon">📥</span>
-            <h3>Offline Media Downloads</h3>
-            <p>Download full-resolution video and high-bitrate audio directly to your device storage with VP9, AV1, and standard format support.</p>
-          </div>
-          <div class="card">
-            <span class="card-icon">🔒</span>
-            <h3>Absolute Privacy</h3>
-            <p>No Google Account required. Zero advertising trackers, no telemetry SDKs, and complete freedom to export or delete your local data anytime.</p>
-          </div>
+          <span class="gallery-note">Select any screen to inspect full size.</span>
+        </div>
+
+        <div class="gallery-grid" id="gallery-grid">
+          <button type="button" class="shot-card" data-category="video" data-title="Home Feed">
+            <img src="assets/screenshots/Home.jpeg" alt="Home feed screenshot" loading="lazy">
+            <div class="shot-meta">
+              <h3>Home Feed</h3>
+              <p>On-device feed ranking &amp; pills</p>
+            </div>
+          </button>
+
+          <button type="button" class="shot-card" data-category="video" data-title="Video Player">
+            <img src="assets/screenshots/VideoPlayer.jpeg" alt="Video player screenshot" loading="lazy">
+            <div class="shot-meta">
+              <h3>Video Player</h3>
+              <p>SponsorBlock, codecs &amp; chapters</p>
+            </div>
+          </button>
+
+          <button type="button" class="shot-card" data-category="video" data-title="Shorts Player">
+            <img src="assets/screenshots/Shorts.jpeg" alt="Shorts player screenshot" loading="lazy">
+            <div class="shot-meta">
+              <h3>Shorts</h3>
+              <p>Vertical short-form playback</p>
+            </div>
+          </button>
+
+          <button type="button" class="shot-card" data-category="music" data-title="Music Home">
+            <img src="assets/screenshots/Music.jpeg" alt="Music home screenshot" loading="lazy">
+            <div class="shot-meta">
+              <h3>Music</h3>
+              <p>Moods, artists &amp; curated mixes</p>
+            </div>
+          </button>
+
+          <button type="button" class="shot-card" data-category="music" data-title="Music Player">
+            <img src="assets/screenshots/MusicPlayer.jpeg" alt="Music player screenshot" loading="lazy">
+            <div class="shot-meta">
+              <h3>Music Player</h3>
+              <p>Album art deck &amp; queue controls</p>
+            </div>
+          </button>
+
+          <button type="button" class="shot-card" data-category="music" data-title="Synchronized Lyrics">
+            <img src="assets/screenshots/Lyrics.jpeg" alt="Lyrics screenshot" loading="lazy">
+            <div class="shot-meta">
+              <h3>Synced Lyrics</h3>
+              <p>Multi-provider word &amp; line sync</p>
+            </div>
+          </button>
+
+          <button type="button" class="shot-card" data-category="video" data-title="Subscriptions">
+            <img src="assets/screenshots/Subscriptions.jpeg" alt="Subscriptions screenshot" loading="lazy">
+            <div class="shot-meta">
+              <h3>Subscriptions</h3>
+              <p>Local channel feeds without sign-in</p>
+            </div>
+          </button>
+
+          <button type="button" class="shot-card" data-category="video" data-title="Channel View">
+            <img src="assets/screenshots/Channel.jpeg" alt="Channel page screenshot" loading="lazy">
+            <div class="shot-meta">
+              <h3>Channel View</h3>
+              <p>Videos, shorts, playlists &amp; info</p>
+            </div>
+          </button>
+
+          <button type="button" class="shot-card" data-category="music" data-title="Artist View">
+            <img src="assets/screenshots/Artist.jpeg" alt="Artist page screenshot" loading="lazy">
+            <div class="shot-meta">
+              <h3>Artist Page</h3>
+              <p>Albums, top tracks &amp; singles</p>
+            </div>
+          </button>
+
+          <button type="button" class="shot-card" data-category="music" data-title="Album View">
+            <img src="assets/screenshots/Album.jpeg" alt="Album view screenshot" loading="lazy">
+            <div class="shot-meta">
+              <h3>Album View</h3>
+              <p>Tracklist &amp; lossless metadata</p>
+            </div>
+          </button>
+
+          <button type="button" class="shot-card" data-category="library" data-title="Playlist View">
+            <img src="assets/screenshots/Playlist.jpeg" alt="Playlist view screenshot" loading="lazy">
+            <div class="shot-meta">
+              <h3>Playlists</h3>
+              <p>Import, reorder &amp; export JSON</p>
+            </div>
+          </button>
+
+          <button type="button" class="shot-card" data-category="library" data-title="Library &amp; Downloads">
+            <img src="assets/screenshots/Library.jpeg" alt="Library and downloads screenshot" loading="lazy">
+            <div class="shot-meta">
+              <h3>Library</h3>
+              <p>Watch history, local files &amp; downloads</p>
+            </div>
+          </button>
+
+          <button type="button" class="shot-card" data-category="library" data-title="Your Taste Profile">
+            <img src="assets/screenshots/YourTaste.jpeg" alt="Your Taste recommendation screen screenshot" loading="lazy">
+            <div class="shot-meta">
+              <h3>Your Taste</h3>
+              <p>Local neural affinity &amp; insights</p>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="download" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Releases &amp; Source Builds</span>
+          <h2>Get VIbedeck</h2>
+          <p>Source code, release tags, and issue tracking are hosted at <a href="https://github.com/MNMGROUPS/vibedeck" target="_blank" rel="noopener" style="color: var(--gold-primary);">github.com/MNMGROUPS/vibedeck</a>. Build verified Android APKs directly from source or check GitHub Releases.</p>
+        </div>
+
+        <div class="grid-2">
+          <article class="card">
+            <div class="card-top">
+              <h3>Android APK (Source Build)</h3>
+              <span class="status-pill active">Verified Gradle Task</span>
+            </div>
+            <p>Builds the <span class="inline-code">github</span> flavor with application ID <span class="inline-code">com.vibedeck.app</span>, preserving full playback, download, and sync functionality.</p>
+            <pre class="code-block">git clone https://github.com/MNMGROUPS/vibedeck.git
+cd vibedeck
+./gradlew :app:assembleGithubDebug</pre>
+            <ul class="spec-list">
+              <li>Output: <span class="inline-code">app/build/outputs/apk/github/debug/</span></li>
+              <li>Unit tests: <span class="inline-code">./gradlew :app:testGithubDebugUnitTest</span></li>
+              <li>Releases page: <a href="https://github.com/MNMGROUPS/vibedeck/releases" target="_blank" rel="noopener" style="color: var(--gold-primary);">MNMGROUPS/vibedeck/releases</a></li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <h3>Website &amp; Release Channels</h3>
+              <span class="status-pill">Relative Hosting</span>
+            </div>
+            <p>Serve this static site directly from <span class="inline-code">/website</span> with any static host, Vercel, or Netlify. No Node build step or external domain assumption required.</p>
+            <pre class="code-block">cd website &amp;&amp; python -m http.server 8080</pre>
+            <ul class="spec-list">
+              <li>Maintainer: VIbedeck Team (<a href="https://github.com/MNMGROUPS/vibedeck" target="_blank" rel="noopener" style="color: var(--gold-primary);">MNMGROUPS/vibedeck</a>)</li>
+              <li>License: GNU General Public License v3.0 (GPL-3.0)</li>
+              <li>Report issues via <a href="https://github.com/MNMGROUPS/vibedeck/issues" target="_blank" rel="noopener" style="color: var(--gold-primary);">GitHub Issues</a></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Questions</span>
+          <h2>Frequently Asked Questions</h2>
+          <p>Answers on VIbedeck architecture, privacy guarantees, licensing, and upstream credits.</p>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>What makes VIbedeck different from stock streaming apps?</summary>
+            <div class="faq-answer">
+              VIbedeck requires no account login, bundles no ad networks or analytics SDKs, runs its recommendation engine strictly on your device, and integrates SponsorBlock, DeArrow, synced lyrics, and offline downloads into a unified Material 3 interface.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Are the original themes still available alongside Black &amp; Gold?</summary>
+            <div class="faq-answer">
+              Yes. VIbedeck sets Black &amp; Gold Dark (<span class="inline-code">#0B0B0B</span> / <span class="inline-code">#D6B15C</span>) and paired Champagne Gold Light as the default System theme, while preserving all 25 additional palettes, True Black AMOLED, Material You dynamic color, and custom theme editing.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Where are the source code, releases, and desktop companion?</summary>
+            <div class="faq-answer">
+              VIbedeck source code, releases, and issue tracking live at <a href="https://github.com/MNMGROUPS/vibedeck" target="_blank" rel="noopener" style="color: var(--gold-primary);">github.com/MNMGROUPS/vibedeck</a>, and anyone can compile the Android APK directly via <span class="inline-code">./gradlew :app:assembleGithubDebug</span>. The desktop companion workspace is not part of this repository snapshot.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>How does VIbedeck handle attribution and open-source licensing?</summary>
+            <div class="faq-answer">
+              VIbedeck is distributed under the GNU General Public License v3.0 (GPL-3.0). It proudly preserves full attribution to upstream creator <strong>Masthan Valli (@Masthan008)</strong>, <strong>Flow by A-EDev</strong>, <strong>NewPipe Extractor</strong>, and all contributors.
+            </div>
+          </details>
         </div>
       </div>
     </section>
   </main>
 
-  <footer>
+  <footer class="site-footer">
     <div class="container">
-      <p>OpenTube is created & maintained with ❤️ by <a href="https://github.com/Masthan008" target="_blank" rel="noopener"><strong>Masthan Valli (@Masthan008)</strong></a>.</p>
-      <p style="margin-top: 8px; font-size: 0.8rem; opacity: 0.7;">Licensed under GNU General Public License v3.0 (GPLv3). Not affiliated with Google or YouTube.</p>
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="brand" style="margin-bottom: 14px;">
+            <img src="assets/logo.svg" alt="VIbedeck emblem" width="32" height="32">
+            <span class="brand-text">
+              <span class="brand-name">VIbedeck</span>
+              <span class="brand-sub">Your Entertainment. Your World.</span>
+            </span>
+          </div>
+          <p>Maintained by the <strong>VIbedeck Team</strong> under GNU GPL-3.0. Built for privacy, speed, and visual poise.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Project</h4>
+          <ul>
+            <li><a href="https://github.com/MNMGROUPS/vibedeck" target="_blank" rel="noopener">VIbedeck on GitHub</a></li>
+            <li><a href="https://github.com/MNMGROUPS/vibedeck/releases" target="_blank" rel="noopener">Releases</a></li>
+            <li><a href="https://github.com/MNMGROUPS/vibedeck/issues" target="_blank" rel="noopener">Issue Tracker</a></li>
+            <li><a href="#platforms">Platforms</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#screenshots">Screenshots</a></li>
+            <li><a href="#download">Source Builds</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Upstream Attribution</h4>
+          <ul>
+            <li><a href="https://github.com/Masthan008/OpenTube" target="_blank" rel="noopener">OpenTube by Masthan Valli (@Masthan008)</a></li>
+            <li>Flow by A-EDev &amp; Contributors</li>
+            <li><a href="https://github.com/TeamNewPipe/NewPipeExtractor" target="_blank" rel="noopener">NewPipe Extractor</a></li>
+            <li><a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" rel="noopener">GNU GPL-3.0 License</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>VIbedeck · GNU General Public License v3.0 (GPL-3.0)</span>
+        <span>Not affiliated with Google LLC or YouTube.</span>
+      </div>
     </div>
   </footer>
 
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" hidden>
+    <div class="lightbox-inner">
+      <img id="lightbox-image" src="" alt="">
+      <div class="lightbox-bar">
+        <span id="lightbox-title" class="lightbox-title">Screenshot Preview</span>
+        <button type="button" class="lightbox-close" id="lightbox-close">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const toggle = document.querySelector(".nav-toggle");
+      const nav = document.getElementById("primary-nav");
+      if (toggle && nav) {
+        toggle.addEventListener("click", () => {
+          const open = nav.classList.toggle("is-open");
+          toggle.setAttribute("aria-expanded", String(open));
+        });
+        nav.querySelectorAll("a").forEach((link) => {
+          link.addEventListener("click", () => {
+            nav.classList.remove("is-open");
+            toggle.setAttribute("aria-expanded", "false");
+          });
+        });
+      }
+
+      const tabs = document.querySelectorAll(".filter-tab");
+      const cards = document.querySelectorAll(".shot-card");
+      tabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          const filter = tab.getAttribute("data-filter");
+          tabs.forEach((t) => t.classList.remove("is-active"));
+          tab.classList.add("is-active");
+          cards.forEach((card) => {
+            const match = filter === "all" || card.getAttribute("data-category") === filter;
+            card.hidden = !match;
+          });
+        });
+      });
+
+      const lightbox = document.getElementById("lightbox");
+      const lightboxImage = document.getElementById("lightbox-image");
+      const lightboxTitle = document.getElementById("lightbox-title");
+      const lightboxClose = document.getElementById("lightbox-close");
+
+      function closeLightbox() {
+        if (!lightbox) return;
+        lightbox.classList.remove("is-open");
+        lightbox.hidden = true;
+        if (lightboxImage) lightboxImage.src = "";
+      }
+
+      cards.forEach((card) => {
+        card.addEventListener("click", () => {
+          const img = card.querySelector("img");
+          if (!img || !lightbox || !lightboxImage || !lightboxTitle) return;
+          lightboxImage.src = img.getAttribute("src") || "";
+          lightboxImage.alt = img.getAttribute("alt") || "";
+          lightboxTitle.textContent = card.getAttribute("data-title") || "Preview";
+          lightbox.hidden = false;
+          lightbox.classList.add("is-open");
+        });
+      });
+
+      if (lightboxClose) lightboxClose.addEventListener("click", closeLightbox);
+      if (lightbox) {
+        lightbox.addEventListener("click", (e) => {
+          if (e.target === lightbox) closeLightbox();
+        });
+      }
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeLightbox();
+      });
+    })();
+  </script>
 </body>
 </html>

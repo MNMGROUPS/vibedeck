@@ -142,7 +142,7 @@ object ShareTogetherManager {
             listOf(
                 RoomChatMessage(
                     senderId = "system",
-                    senderName = "OpenTube",
+                    senderName = "VIbedeck",
                     senderAvatarId = 0,
                     text = "Room $roomCode created! Share the code with friends anywhere in the world to join.",
                     isSystem = true,
@@ -278,7 +278,7 @@ object ShareTogetherManager {
             listOf(
                 RoomChatMessage(
                     senderId = "system",
-                    senderName = "OpenTube",
+                    senderName = "VIbedeck",
                     senderAvatarId = 0,
                     text = "Connecting to room $cleanCode over global relays...",
                     isSystem = true,
@@ -450,7 +450,7 @@ object ShareTogetherManager {
         val sysMsg =
             RoomChatMessage(
                 senderId = "system",
-                senderName = "OpenTube",
+                senderName = "VIbedeck",
                 text = "${target.name} was removed by host",
                 isSystem = true,
             )
@@ -569,7 +569,7 @@ object ShareTogetherManager {
         val sysMsg =
             RoomChatMessage(
                 senderId = "system",
-                senderName = "OpenTube",
+                senderName = "VIbedeck",
                 senderAvatarId = 0,
                 text = "Room mode changed to $modeText",
                 isSystem = true,

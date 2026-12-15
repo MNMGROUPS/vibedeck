@@ -42,13 +42,17 @@ class CrashSummaryTest {
     }
 
     @Test
-    fun `the issue link fills the bug form fields by id`() {
-        val url = parseCrashSummary(report).issueUrl()
+    fun `default issue url targets VIbedeck and blank base returns null`() {
+        assertThat(parseCrashSummary(report).issueUrl()).startsWith("https://github.com/MNMGROUPS/vibedeck/issues/new?")
+        assertThat(parseCrashSummary(report).issueUrl("")).isNull()
+    }
 
-        assertThat(
-            url,
-        ).startsWith(
-            "https://github.com/Masthan008/OpenTube/issues/new?template=bug_report.yml&title=%5BBug%5D%3A%20IllegalArgumentException",
+    @Test
+    fun `the issue link fills the bug form fields by id`() {
+        val url = parseCrashSummary(report).issueUrl(TEST_ISSUE_URL)!!
+
+        assertThat(url).startsWith(
+            "https://github.com/example/VIbedeck/issues/new?template=bug_report.yml&title=%5BBug%5D%3A%20IllegalArgumentException",
         )
         assertThat(url).contains("&app-version=2.2.5&")
         assertThat(url).contains("&android-version=16%20%28SDK%2036%29&")
@@ -58,18 +62,18 @@ class CrashSummaryTest {
 
     @Test
     fun `the title names the build, so a report sent as a bare title can still be traced (1942)`() {
-        val url = parseCrashSummary(report).issueUrl()
+        val url = parseCrashSummary(report).issueUrl(TEST_ISSUE_URL)!!
 
         assertThat(url).contains("&title=%5BBug%5D%3A%20IllegalArgumentException%20in%20PlayerBottomBar.kt%3A212%20%282.2.5%29&")
     }
 
     @Test
     fun `the link answers every required text field, so a crash can be sent without a questionnaire (1189)`() {
-        val url = parseCrashSummary(report).issueUrl()
+        val url = parseCrashSummary(report).issueUrl(TEST_ISSUE_URL)!!
 
         assertThat(url).contains("&steps=Not%20known.")
-        assertThat(url).contains("&expected=Flow%20keeps%20running.")
-        assertThat(url).contains("&actual=Flow%20crashed%20with%20IllegalArgumentException%3A%20Padding%20must%20be%20non-negative&")
+        assertThat(url).contains("&expected=VIbedeck%20keeps%20running.")
+        assertThat(url).contains("&actual=VIbedeck%20crashed%20with%20IllegalArgumentException%3A%20Padding%20must%20be%20non-negative&")
     }
 
     @Test
@@ -105,7 +109,7 @@ class CrashSummaryTest {
         assertThat(summary.exception).isEqualTo("RuntimeException")
         assertThat(summary.headline).isEqualTo("TransactionTooLargeException")
         assertThat(
-            summary.issueUrl(),
+            summary.issueUrl(TEST_ISSUE_URL),
         ).contains("title=%5BBug%5D%3A%20TransactionTooLargeException%20in%20PendingTransactionActions.java%3A146")
     }
 
@@ -142,7 +146,7 @@ class CrashSummaryTest {
                 ),
             )
         val summary = parseCrashSummary(wrapped)
-        val logs = URLDecoder.decode(summary.issueUrl().substringAfter("&logs="), Charsets.UTF_8.name())
+        val logs = URLDecoder.decode(summary.issueUrl(TEST_ISSUE_URL)!!.substringAfter("&logs="), Charsets.UTF_8.name())
 
         assertThat(summary.headline).isEqualTo("AnchoredDraggableUninitializedException")
         assertThat(summary.location).isEqualTo("PlaylistQueueItemKt.QueueRow")
@@ -170,7 +174,7 @@ class CrashSummaryTest {
                     breadcrumbs = emptyList(),
                 ),
             )
-        val logs = URLDecoder.decode(parseCrashSummary(report).issueUrl().substringAfter("&logs="), Charsets.UTF_8.name())
+        val logs = URLDecoder.decode(parseCrashSummary(report).issueUrl(TEST_ISSUE_URL)!!.substringAfter("&logs="), Charsets.UTF_8.name())
 
         assertThat(logs.length).isAtMost(1_500)
         assertThat(logs).endsWith("Caused by: java.io.IOException: disk\nat some.Inner.read(Inner.kt:1)")
@@ -207,7 +211,7 @@ class CrashSummaryTest {
 
         assertThat(summary.location).isEqualTo("RectManager.indexInRectList")
         assertThat(
-            summary.issueUrl(),
+            summary.issueUrl(TEST_ISSUE_URL),
         ).contains("&title=%5BBug%5D%3A%20IllegalArgumentException%20in%20RectManager.indexInRectList%20%283.0.0%29&")
     }
 
@@ -226,7 +230,7 @@ class CrashSummaryTest {
                         "\tat io.github.aedev.flow.data.local.PlayerPreferences.read(r8-map-id-1bc4:40)",
                 ),
             )
-        val logs = URLDecoder.decode(summary.issueUrl().substringAfter("&logs="), Charsets.UTF_8.name())
+        val logs = URLDecoder.decode(summary.issueUrl(TEST_ISSUE_URL)!!.substringAfter("&logs="), Charsets.UTF_8.name())
 
         assertThat(summary.location).isEqualTo("PlayerPreferences.read")
         assertThat(logs).contains("Frame6.run")
@@ -246,7 +250,7 @@ class CrashSummaryTest {
                         "\tat androidx.media3.session.MediaSessionStub.moveMediaItem(r8-map-id-1bc4:7)",
                 ),
             )
-        val logs = URLDecoder.decode(summary.issueUrl().substringAfter("&logs="), Charsets.UTF_8.name())
+        val logs = URLDecoder.decode(summary.issueUrl(TEST_ISSUE_URL)!!.substringAfter("&logs="), Charsets.UTF_8.name())
 
         assertThat(logs).contains("SessionPlayer.updateStateAndInformListeners")
         assertThat(logs).endsWith("SessionPlayer.moveMediaItems(r8-map-id-1bc4:12)")
@@ -277,7 +281,7 @@ class CrashSummaryTest {
                 ),
             )
 
-        val url = parseCrashSummary(oom).issueUrl()
+        val url = parseCrashSummary(oom).issueUrl(TEST_ISSUE_URL)!!
         val context = URLDecoder.decode(url.substringAfter("&context=").substringBefore("&"), Charsets.UTF_8.name())
 
         assertThat(context).startsWith("Thread: arch_disk_io_2 (id=40)\nHeap: 255 MB of 256 MB\nBefore the crash:\n")
@@ -309,13 +313,15 @@ class CrashSummaryTest {
 
     @Test
     fun `every out-of-memory crash files under one title, whatever frame it stopped in (2645)`() {
-        val url = parseCrashSummary(memoryCrash("  Used heap: 255 MB", emptyList())).issueUrl()
+        val url = parseCrashSummary(memoryCrash("  Used heap: 255 MB", emptyList())).issueUrl(TEST_ISSUE_URL)!!
 
         assertThat(url).contains("&title=%5BBug%5D%3A%20OutOfMemoryError%20%283.0.5%29&")
     }
 
-    private fun context(report: String): String =
-        URLDecoder.decode(parseCrashSummary(report).issueUrl().substringAfter("&context=").substringBefore("&"), Charsets.UTF_8.name())
+    private fun context(report: String): String {
+        val raw = parseCrashSummary(report).issueUrl(TEST_ISSUE_URL)!!.substringAfter("&context=").substringBefore("&")
+        return URLDecoder.decode(raw, Charsets.UTF_8.name())
+    }
 
     @Test
     fun `an older heap sample leads the steps when the last five have none (2542)`() {
@@ -352,5 +358,9 @@ class CrashSummaryTest {
         assertThat(context).contains("heap: heap 110/128 MB")
         assertThat(context).contains("step 6")
         assertThat(context.length).isAtMost(700)
+    }
+
+    private companion object {
+        const val TEST_ISSUE_URL = "https://github.com/example/VIbedeck/issues/new"
     }
 }

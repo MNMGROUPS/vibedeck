@@ -67,7 +67,7 @@ private val Spacing = 12.dp
 private val CardPadding = 16.dp
 private val LabelWidth = 88.dp
 private val BarPadding = 20.dp
-private const val CLIP_LABEL = "Flow crash report"
+private const val CLIP_LABEL = "VIbedeck crash report"
 private const val BROWSER_PROBE = "https://"
 
 // A github.com link can be caught by the GitHub app; crash issues that skipped the form arrive as a bare title (#2055).
@@ -102,6 +102,7 @@ fun CrashReportScreen(
     onContinue: () -> Unit,
 ) {
     val summary = remember(report) { parseCrashSummary(report) }
+    val issueUrl = remember(summary) { summary.issueUrl() }
     val context = LocalContext.current
     val clipboard = LocalClipboard.current
     val uriHandler = LocalUriHandler.current
@@ -126,22 +127,24 @@ fun CrashReportScreen(
                             .padding(BarPadding),
                     horizontalArrangement = Arrangement.spacedBy(Spacing, Alignment.CenterHorizontally),
                 ) {
-                    FilledTonalButton(
-                        onClick = {
-                            copy()
-                            scope.launch { snackbar.showSnackbar(copiedMessage) }
-                            context.openInBrowser(summary.issueUrl(), uriHandler::openUri)
-                        },
-                        shapes = ButtonDefaults.shapesFor(ButtonDefaults.MediumContainerHeight),
-                        contentPadding = ButtonDefaults.contentPaddingFor(ButtonDefaults.MediumContainerHeight, hasStartIcon = true),
-                        modifier = Modifier.weight(1f).heightIn(min = ButtonDefaults.MediumContainerHeight),
-                    ) {
-                        Icon(
-                            Icons.AutoMirrored.Outlined.OpenInNew,
-                            contentDescription = null,
-                            modifier = Modifier.padding(end = ButtonDefaults.IconSpacing),
-                        )
-                        Text(stringResource(R.string.crash_report), style = MaterialTheme.typography.titleMedium, maxLines = 1)
+                    if (issueUrl != null) {
+                        FilledTonalButton(
+                            onClick = {
+                                copy()
+                                scope.launch { snackbar.showSnackbar(copiedMessage) }
+                                context.openInBrowser(issueUrl, uriHandler::openUri)
+                            },
+                            shapes = ButtonDefaults.shapesFor(ButtonDefaults.MediumContainerHeight),
+                            contentPadding = ButtonDefaults.contentPaddingFor(ButtonDefaults.MediumContainerHeight, hasStartIcon = true),
+                            modifier = Modifier.weight(1f).heightIn(min = ButtonDefaults.MediumContainerHeight),
+                        ) {
+                            Icon(
+                                Icons.AutoMirrored.Outlined.OpenInNew,
+                                contentDescription = null,
+                                modifier = Modifier.padding(end = ButtonDefaults.IconSpacing),
+                            )
+                            Text(stringResource(R.string.crash_report), style = MaterialTheme.typography.titleMedium, maxLines = 1)
+                        }
                     }
                     FlowActionButton(
                         text = stringResource(R.string.crash_continue),

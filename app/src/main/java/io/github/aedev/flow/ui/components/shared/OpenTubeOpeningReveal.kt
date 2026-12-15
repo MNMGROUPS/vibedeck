@@ -39,18 +39,16 @@ object OpenTubeOpening {
 
 private const val MARK_VIEWPORT = 108f
 
-// OpenTube brand mark in 108x108 coordinate space
-private const val OPENTUBE_RING_PATH =
-    "M54,18 A36,36 0 1,0 54,90 A36,36 0 1,0 54,18 Z M54,26.5 A27.5,27.5 0 1,1 54,81.5 A27.5,27.5 0 1,1 54,26.5 Z"
-private const val OPENTUBE_PLAY_PATH =
-    "M49,41 L66.5,52.2 C67.8,53.0 67.8,55.0 66.5,55.8 L49,67.0 C47.6,67.9 46,66.9 46,65.2 L46,42.8 C46,41.1 47.6,40.1 49,41 Z"
-private const val OPENTUBE_MASK_PATH =
-    "M54,18 A36,36 0 1,0 54,90 A36,36 0 1,0 54,18 Z"
-
-private val OPENING_FIELD = Color.Black
+// VIbedeck brand mark in 108x108 coordinate space
+private const val VIBEDECK_V_PATH =
+    "M28.5,35 L39.5,35 L52.8,63.5 L55.2,63.5 L68.5,35 L79.5,35 L58.5,77 L49.5,77 Z"
+private const val VIBEDECK_PLAY_PATH =
+    "M50.0,33.3 L60.1,39.1 C61.0,39.6 61.0,40.4 60.1,40.9 L50.0,46.7 C49.1,47.2 48.2,46.6 48.2,45.6 L48.2,34.4 C48.2,33.4 49.1,32.8 50.0,33.3 Z"
+private const val VIBEDECK_MASK_PATH =
+    "M54,21 A33,33 0 1,0 54,87 A33,33 0 1,0 54,21 Z"
 
 /**
- * OpenAnimation: The mark takes over from the system splash at 240dp, settles with a light gleam,
+ * OpenAnimation: The VIbedeck mark takes over from the system splash at 240dp, settles with a light gleam,
  * and then dives forward into the app UI with exponential expansion and hardware DstOut punching.
  */
 @Composable
@@ -59,10 +57,12 @@ fun OpenTubeOpeningReveal(
     onDone: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val ringPath = remember { PathParser().parsePathString(OPENTUBE_RING_PATH).toPath().apply { fillType = PathFillType.EvenOdd } }
-    val playPath = remember { PathParser().parsePathString(OPENTUBE_PLAY_PATH).toPath() }
-    val maskPath = remember { PathParser().parsePathString(OPENTUBE_MASK_PATH).toPath() }
+    val vPath = remember { PathParser().parsePathString(VIBEDECK_V_PATH).toPath() }
+    val playPath = remember { PathParser().parsePathString(VIBEDECK_PLAY_PATH).toPath() }
+    val maskPath = remember { PathParser().parsePathString(VIBEDECK_MASK_PATH).toPath().apply { fillType = PathFillType.EvenOdd } }
     val brandColor = MaterialTheme.colorScheme.primary
+    val playColor = MaterialTheme.colorScheme.onBackground
+    val fieldColor = MaterialTheme.colorScheme.background
 
     val settle = remember { Animatable(0f) }
     val dive = remember { Animatable(0f) }
@@ -105,18 +105,18 @@ fun OpenTubeOpeningReveal(
         val markScreenSize = s * MARK_VIEWPORT
 
         if (fade > 0f) {
-            drawRect(OPENING_FIELD, alpha = fade)
+            drawRect(fieldColor, alpha = fade)
         }
 
         val rim = Stroke(width = RIM.toPx() / s, join = StrokeJoin.Round)
 
         translate(center.x - MARK_VIEWPORT / 2f * s, center.y - MARK_VIEWPORT / 2f * s) {
             scale(s, s, pivot = Offset.Zero) {
-                // Initial logo rendering: Dynamic theme brand ring + white play triangle
+                // Initial logo rendering: Dynamic theme gold V + warm ivory/ink play facet
                 if (window < 1f) {
                     val alpha = (1f - window).coerceIn(0f, 1f)
-                    drawPath(ringPath, brandColor, alpha = alpha)
-                    drawPath(playPath, Color.White, alpha = alpha)
+                    drawPath(vPath, brandColor, alpha = alpha)
+                    drawPath(playPath, playColor, alpha = alpha)
                 }
 
                 // Specular sweep band across the mark while settling
@@ -132,7 +132,7 @@ fun OpenTubeOpeningReveal(
                             start = Offset(x - 16f, 20f),
                             end = Offset(x + 16f, 88f),
                         )
-                    drawPath(ringPath, sweepBrush, blendMode = BlendMode.SrcAtop)
+                    drawPath(vPath, sweepBrush, blendMode = BlendMode.SrcAtop)
                     drawPath(playPath, sweepBrush, blendMode = BlendMode.SrcAtop)
                 }
 
@@ -143,7 +143,7 @@ fun OpenTubeOpeningReveal(
 
                 // Outline rim highlighting the expanding portal
                 if (fade > 0f && markScreenSize < maxDim * 2.5f) {
-                    drawPath(maskPath, Color.White, alpha = fade * 0.9f, style = rim)
+                    drawPath(maskPath, brandColor, alpha = fade * 0.9f, style = rim)
                 }
             }
         }

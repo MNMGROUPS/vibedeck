@@ -4,7 +4,7 @@ import java.net.URLEncoder
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
 
-private const val NEW_ISSUE_URL = "https://github.com/Masthan008/OpenTube/issues/new"
+private const val NEW_ISSUE_URL = "https://github.com/MNMGROUPS/vibedeck/issues/new"
 private const val APP_PACKAGE = "io.github.aedev.flow"
 private const val MAX_URL_LOG_CHARS = 1_500
 private const val MAX_URL_ACTUAL_CHARS = 300
@@ -13,8 +13,8 @@ private const val CONTEXT_STEPS = 5
 private const val HEAP_STEP = " heap: heap "
 private const val MAX_URL_HOLDINGS_CHARS = 200
 private const val STEPS_HEADER = "State/Cache Updates Before Crash"
-private const val UNKNOWN_STEPS = "Not known. Flow crashed during normal use; the stack trace is under Logs."
-private const val EXPECTED = "Flow keeps running."
+private const val UNKNOWN_STEPS = "Not known. VIbedeck crashed during normal use; the stack trace is under Logs."
+private const val EXPECTED = "VIbedeck keeps running."
 private const val TOP_FRAMES = 6
 private const val OUTER_FRAMES = 2
 private const val CAUSE_FRAMES = 4
@@ -194,7 +194,8 @@ private fun exceptionName(header: String): String? =
  * The required text fields are answered from the crash itself, so someone who cannot say how it
  * happened can still send it in one tap and edit only what they know (#1189).
  */
-fun CrashSummary.issueUrl(): String {
+fun CrashSummary.issueUrl(baseUrl: String = NEW_ISSUE_URL): String? {
+    if (baseUrl.isBlank()) return null
     // The version rides in the title too: a link opened outside the browser can arrive as a title alone (#1942).
     // An OutOfMemoryError's frame is only where the next allocation failed, so naming it filed every
     // one as a new issue; one title lets the form's duplicate search find the open report (#2645).
@@ -222,10 +223,10 @@ fun CrashSummary.issueUrl(): String {
             device?.let { "device" to it },
             "steps" to UNKNOWN_STEPS,
             "expected" to EXPECTED,
-            "actual" to "Flow crashed with $error".take(MAX_URL_ACTUAL_CHARS),
+            "actual" to "VIbedeck crashed with $error".take(MAX_URL_ACTUAL_CHARS),
             crashContext()?.let { "context" to it },
             "logs" to log,
         )
-    return NEW_ISSUE_URL + "?" +
+    return baseUrl + "?" +
         fields.joinToString("&") { (key, value) -> "$key=${URLEncoder.encode(value, Charsets.UTF_8.name()).replace("+", "%20")}" }
 }

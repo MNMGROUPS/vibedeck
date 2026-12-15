@@ -1,3 +1,12 @@
+VIbedeck — Copyright (c) VIbedeck Team
+Licensed under the GNU General Public License v3.0 (GPL-3.0).
+
+Upstream Attribution:
+- OpenTube by Masthan Valli (@Masthan008) — https://github.com/Masthan008/OpenTube
+- Flow by A-EDev and all original contributors
+
+--------------------------------------------------------------------------------
+
 Snowball (snowballstem.org)
 Stemmers and stop word lists, used by the recommendation engine.
 

@@ -20,9 +20,37 @@ import org.robolectric.annotation.Config
 @Config(sdk = [34], application = Application::class)
 class UpdateRepositoryTest {
     @Test
-    fun `release endpoint follows the selected channel`() {
-        assertThat(releaseApiUrl(isNightly = false)).isEqualTo("https://api.github.com/repos/Masthan008/OpenTube/releases/latest")
-        assertThat(releaseApiUrl(isNightly = true)).isEqualTo("https://api.github.com/repos/Masthan008/OpenTube/releases/tags/nightly")
+    fun `unconfigured update endpoint stays blank and skips upstream calls`() {
+        assertThat(releaseApiUrl(isNightly = false, repoSlug = "")).isEmpty()
+        assertThat(releaseApiUrl(isNightly = true, repoSlug = "")).isEmpty()
+        var called = false
+        val repository =
+            UpdateRepository(
+                client =
+                    OkHttpClient
+                        .Builder()
+                        .addInterceptor(
+                            Interceptor { chain ->
+                                called = true
+                                response(chain.request(), 200, releaseJson)
+                            },
+                        ).build(),
+                dataManager = mockk(relaxed = true),
+                releaseRepoSlug = "",
+            )
+
+        val result = kotlinx.coroutines.runBlocking { repository.fetch() }
+
+        assertThat(result).isNull()
+        assertThat(called).isFalse()
+    }
+
+    @Test
+    fun `default release endpoint targets VIbedeck repository and follows channel`() {
+        assertThat(releaseApiUrl(isNightly = false))
+            .isEqualTo("https://api.github.com/repos/MNMGROUPS/vibedeck/releases/latest")
+        assertThat(releaseApiUrl(isNightly = true))
+            .isEqualTo("https://api.github.com/repos/MNMGROUPS/vibedeck/releases/tags/nightly")
     }
 
     @Test
@@ -36,7 +64,7 @@ class UpdateRepositoryTest {
 
         val result = kotlinx.coroutines.runBlocking { repository.fetch() }
 
-        assertThat(request?.url.toString()).isEqualTo(releaseApiUrl(isNightly = false))
+        assertThat(request?.url.toString()).isEqualTo(releaseApiUrl(isNightly = false, repoSlug = TEST_REPO))
         assertThat(request?.header("Accept")).isEqualTo("application/vnd.github+json")
         assertThat(result?.tag).isEqualTo("v999.0.0")
         assertThat(result?.apk?.name).isEqualTo("flow.apk")
@@ -102,6 +130,7 @@ class UpdateRepositoryTest {
         UpdateRepository(
             client = OkHttpClient.Builder().addInterceptor(Interceptor { chain -> respond(chain.request()) }).build(),
             dataManager = mockk(relaxed = true),
+            releaseRepoSlug = TEST_REPO,
         )
 
     private fun response(
@@ -119,9 +148,10 @@ class UpdateRepositoryTest {
             .build()
 
     private companion object {
+        const val TEST_REPO = "example/VIbedeck"
         val releaseJson =
             """
-            {"tag_name":"v999.0.0","body":"Release notes","html_url":"https://github.com/Masthan008/OpenTube/releases/tag/v999.0.0",
+            {"tag_name":"v999.0.0","body":"Release notes","html_url":"https://github.com/example/VIbedeck/releases/tag/v999.0.0",
              "published_at":"2026-12-01T10:00:00Z",
              "assets":[{"name":"flow.apk","browser_download_url":"https://example.test/flow.apk","size":100}]}
             """.trimIndent()

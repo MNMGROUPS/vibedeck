@@ -532,7 +532,7 @@ fun OpenTubeIslandPreview(modifier: Modifier = Modifier) {
             media =
                 IslandMedia(
                     id = "preview",
-                    title = "OpenTube Island Capsule",
+                    title = "VIbedeck Island Capsule",
                     subtitle = "Now Playing • Dynamic Status Pill",
                     thumbnailUrl = "",
                     isPlaying = isPlaying,

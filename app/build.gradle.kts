@@ -57,7 +57,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "io.github.masthan008.opentube"
+        applicationId = "com.vibedeck.app"
         minSdk = 26
         targetSdk = 36
         versionCode = 29

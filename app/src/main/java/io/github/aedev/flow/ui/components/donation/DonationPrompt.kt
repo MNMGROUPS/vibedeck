@@ -49,6 +49,7 @@ fun DonationPromptHost(
     enabled: Boolean,
     onNavigateToDonations: () -> Unit,
 ) {
+    if (OPEN_COLLECTIVE_URL.isBlank() && PATREON_URL.isBlank() && DonationWallets.isEmpty()) return
     val activity = LocalContext.current as? ComponentActivity ?: return
     val viewModel: DonationPromptViewModel = hiltViewModel(activity)
     val visible by viewModel.visible.collectAsStateWithLifecycle()

@@ -21,13 +21,19 @@ import java.util.concurrent.TimeUnit
 import javax.inject.Inject
 import javax.inject.Singleton
 
-private const val STABLE_RELEASE_API = "https://api.github.com/repos/Masthan008/OpenTube/releases/latest"
-private const val NIGHTLY_RELEASE_API = "https://api.github.com/repos/Masthan008/OpenTube/releases/tags/nightly"
 private const val NIGHTLY_CHANNEL = "nightly"
 private const val GITHUB_JSON = "application/vnd.github+json"
 private const val TAG = "UpdateRepository"
+private const val DEFAULT_RELEASE_REPO = "MNMGROUPS/vibedeck"
 
-internal fun releaseApiUrl(isNightly: Boolean): String = if (isNightly) NIGHTLY_RELEASE_API else STABLE_RELEASE_API
+internal fun releaseApiUrl(
+    isNightly: Boolean,
+    repoSlug: String = DEFAULT_RELEASE_REPO,
+): String {
+    if (repoSlug.isBlank()) return ""
+    val endpoint = if (isNightly) "tags/nightly" else "latest"
+    return "https://api.github.com/repos/$repoSlug/releases/$endpoint"
+}
 
 private class GitHubReleaseHttpException(
     val statusCode: Int,
@@ -89,94 +95,105 @@ internal object UpdateSchedule {
  * stays skipped everywhere.
  */
 @Singleton
-class UpdateRepository
+class UpdateRepository internal constructor(
+    private val client: OkHttpClient,
+    private val dataManager: LocalDataManager,
+    private val releaseRepoSlug: String = DEFAULT_RELEASE_REPO,
+) {
     @Inject
     constructor(
-        private val client: OkHttpClient,
-        private val dataManager: LocalDataManager,
-    ) {
-        private val mutex = Mutex()
-        private val isNightly = BuildConfig.UPDATE_CHANNEL == NIGHTLY_CHANNEL
-        private val _latest = MutableStateFlow<AppRelease?>(null)
-        private var fetchedThisProcess = false
+        client: OkHttpClient,
+        dataManager: LocalDataManager,
+    ) : this(client, dataManager, DEFAULT_RELEASE_REPO)
 
-        /** The newest release found this process, or null when none is known or this build is current. */
-        val latest: StateFlow<AppRelease?> = _latest.asStateFlow()
+    private val mutex = Mutex()
+    private val isNightly = BuildConfig.UPDATE_CHANNEL == NIGHTLY_CHANNEL
+    private val _latest = MutableStateFlow<AppRelease?>(null)
+    private var fetchedThisProcess = false
 
-        /** Asks GitHub now. Throws when the request fails, so a check the user started can say so. */
-        suspend fun fetch(): AppRelease? = mutex.withLock { fetchLocked() }
+    /** The newest release found this process, or null when none is known or this build is current. */
+    val latest: StateFlow<AppRelease?> = _latest.asStateFlow()
 
-        /** For the launch page: the release this process already knows, or one fetch when it knows none. Null when it fails. */
-        suspend fun releaseForLaunch(): AppRelease? =
-            mutex.withLock {
-                UpdateSchedule.releaseForLaunch(fetchedThisProcess, _latest.value) { runCatching { fetchLocked() }.getOrNull() }
-            }
+    /** Asks GitHub now. Throws when the request fails, so a check the user started can say so. */
+    suspend fun fetch(): AppRelease? = mutex.withLock { fetchLocked() }
 
-        /**
-         * For the background notification: fetches only once the cooldown has passed, and returns a release only if
-         * it was not announced before and the user has not skipped it.
-         */
-        suspend fun releaseToNotify(nowMs: Long = System.currentTimeMillis()): AppRelease? =
-            mutex.withLock {
-                if (!UpdateSchedule.isDue(dataManager.lastUpdateCheck.first(), nowMs)) return@withLock null
-                val release = runCatching { fetchLocked() }.getOrNull() ?: return@withLock null
-                if (!UpdateSchedule.mayAnnounce(
-                        release.version,
-                        dataManager.skippedUpdateVersion.first(),
-                        dataManager.notifiedUpdateVersion.first(),
-                    )
-                ) {
-                    return@withLock null
-                }
-                dataManager.setNotifiedUpdateVersion(release.version)
-                release
-            }
-
-        suspend fun skip(version: String) = dataManager.setSkippedUpdateVersion(version)
-
-        suspend fun skippedVersion(): String? = dataManager.skippedUpdateVersion.first()
-
-        private suspend fun fetchLocked(): AppRelease? =
-            try {
-                fetchReleaseLocked()
-            } catch (failure: CancellationException) {
-                throw failure
-            } catch (failure: Exception) {
-                val detail =
-                    if (failure is GitHubReleaseHttpException) {
-                        "HTTP ${failure.statusCode}"
-                    } else {
-                        failure::class.simpleName ?: "Exception"
-                    }
-                Log.w(TAG, "GitHub ${if (isNightly) NIGHTLY_CHANNEL else "stable"} release check failed ($detail)")
-                throw failure
-            }
-
-        private suspend fun fetchReleaseLocked(): AppRelease? {
-            val body =
-                withContext(Dispatchers.IO) {
-                    val request =
-                        Request
-                            .Builder()
-                            .url(releaseApiUrl(isNightly))
-                            .header("Accept", GITHUB_JSON)
-                            .cacheControl(CacheControl.FORCE_NETWORK)
-                            .build()
-                    client.newCall(request).execute().use { response ->
-                        if (!response.isSuccessful) throw GitHubReleaseHttpException(response.code)
-                        response.body.string()
-                    }
-                }
-            val parsed = parseGitHubRelease(body)
-            val release =
-                if (isNightly) {
-                    parsed.toNightlyReleaseIfNewer(BuildConfig.NIGHTLY_RUN)
-                } else {
-                    parsed.toAppReleaseIfNewer(BuildConfig.VERSION_NAME, Build.SUPPORTED_ABIS.toList())
-                }
-            dataManager.setLastUpdateCheck(System.currentTimeMillis())
-            _latest.value = release
-            fetchedThisProcess = true
-            return release
+    /** For the launch page: the release this process already knows, or one fetch when it knows none. Null when it fails. */
+    suspend fun releaseForLaunch(): AppRelease? =
+        mutex.withLock {
+            UpdateSchedule.releaseForLaunch(fetchedThisProcess, _latest.value) { runCatching { fetchLocked() }.getOrNull() }
         }
+
+    /**
+     * For the background notification: fetches only once the cooldown has passed, and returns a release only if
+     * it was not announced before and the user has not skipped it.
+     */
+    suspend fun releaseToNotify(nowMs: Long = System.currentTimeMillis()): AppRelease? =
+        mutex.withLock {
+            if (!UpdateSchedule.isDue(dataManager.lastUpdateCheck.first(), nowMs)) return@withLock null
+            val release = runCatching { fetchLocked() }.getOrNull() ?: return@withLock null
+            if (!UpdateSchedule.mayAnnounce(
+                    release.version,
+                    dataManager.skippedUpdateVersion.first(),
+                    dataManager.notifiedUpdateVersion.first(),
+                )
+            ) {
+                return@withLock null
+            }
+            dataManager.setNotifiedUpdateVersion(release.version)
+            release
+        }
+
+    suspend fun skip(version: String) = dataManager.setSkippedUpdateVersion(version)
+
+    suspend fun skippedVersion(): String? = dataManager.skippedUpdateVersion.first()
+
+    private suspend fun fetchLocked(): AppRelease? =
+        try {
+            fetchReleaseLocked()
+        } catch (failure: CancellationException) {
+            throw failure
+        } catch (failure: Exception) {
+            val detail =
+                if (failure is GitHubReleaseHttpException) {
+                    "HTTP ${failure.statusCode}"
+                } else {
+                    failure::class.simpleName ?: "Exception"
+                }
+            Log.w(TAG, "GitHub ${if (isNightly) NIGHTLY_CHANNEL else "stable"} release check failed ($detail)")
+            throw failure
+        }
+
+    private suspend fun fetchReleaseLocked(): AppRelease? {
+        val url = releaseApiUrl(isNightly, releaseRepoSlug)
+        if (url.isBlank()) {
+            _latest.value = null
+            fetchedThisProcess = true
+            return null
+        }
+        val body =
+            withContext(Dispatchers.IO) {
+                val request =
+                    Request
+                        .Builder()
+                        .url(url)
+                        .header("Accept", GITHUB_JSON)
+                        .cacheControl(CacheControl.FORCE_NETWORK)
+                        .build()
+                client.newCall(request).execute().use { response ->
+                    if (!response.isSuccessful) throw GitHubReleaseHttpException(response.code)
+                    response.body.string()
+                }
+            }
+        val parsed = parseGitHubRelease(body)
+        val release =
+            if (isNightly) {
+                parsed.toNightlyReleaseIfNewer(BuildConfig.NIGHTLY_RUN)
+            } else {
+                parsed.toAppReleaseIfNewer(BuildConfig.VERSION_NAME, Build.SUPPORTED_ABIS.toList())
+            }
+        dataManager.setLastUpdateCheck(System.currentTimeMillis())
+        _latest.value = release
+        fetchedThisProcess = true
+        return release
     }
+}
