@@ -70,7 +70,7 @@
 - Created VIbedeck vector and raster brand assets (`Assets/logo.png`, `website/assets/logo.svg`, launcher icons, adaptive foregrounds, splash logos, notification logo, TV banner, and Compose reveal/header vector).
 - Set VIbedeck Black & Gold as default `ThemeMode.DARK` theme (keeping all 25 other palettes and custom themes intact) and synced navigation bar light/dark contrast in `FlowStatusBarStyle`.
 - Replaced user-facing Android strings (`app/src/main/res/values/strings.xml`), About screen, Changelogs/Support guards, Crash screen, and Fastlane English metadata with VIbedeck branding while retaining upstream attribution.
-- Configured updater (`MNMGROUPS/vibedeck` in `UpdateRepository`), crash reporting (`CrashSummary`), changelog releases link (`ChangelogSheet`), and About GitHub link (`AboutScreen`) to target [MNMGROUPS/vibedeck](https://github.com/MNMGROUPS/vibedeck), retaining `Masthan008/OpenTube` strictly as upstream attribution.
+- Configured updater (`MNMGROUPS/vibedeck` in `UpdateRepository`), crash reporting (`CrashSummary`), changelog releases link (`ChangelogSheet`), and About GitHub link (`AboutScreen`) to target [MNMGROUPS/vibedeck](https://github.com/MNMGROUPS/vibedeck), retaining upstream Flow attribution.
 - Redesigned `/website` as a responsive static VIbedeck landing page with real screenshots copied into `website/assets/screenshots/`.
 
 ### Interface Gallery
@@ -138,7 +138,7 @@ cd website
 python -m http.server 8080
 ```
 
-Deploy `/website` directly to Vercel (`website/vercel.json`) or Netlify (`website/netlify.toml`).
+Deploy `/website` directly to Vercel (using the root `vercel.json` when connecting this repository, or `website/vercel.json` when deploying `/website`) or Netlify (using the root `netlify.toml` when connecting this repository, or `website/netlify.toml` when deploying `/website`).
 
 ---
 
@@ -175,13 +175,12 @@ See [SECURITY.md](SECURITY.md) and [privacy.md](privacy.md) for complete permiss
 
 VIbedeck is Free and Open Source Software licensed under the **GNU General Public License v3.0 (GPL-3.0)**. See [License](License).
 
-Maintained by **VIbedeck Team**.
+Developed by **Momin Nasir**.
 
 ### Upstream Credits
 
 VIbedeck proudly preserves attribution to all original authors, upstream projects, and open-source contributors:
 
-- **OpenTube** by **Masthan Valli (@Masthan008)** — [github.com/Masthan008/OpenTube](https://github.com/Masthan008/OpenTube)
 - **Flow** by **A-EDev** and all original contributors
 - **[NewPipe](https://github.com/TeamNewPipe/NewPipe)** & **[NewPipeExtractor](https://github.com/TeamNewPipe/NewPipeExtractor)**: YouTube data extraction foundations
 - **[PipePipe](https://codeberg.org/NullPointerException/PipePipe)**: Streaming, SABR, and InnerTube references

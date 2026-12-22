@@ -1,8 +1,7 @@
-VIbedeck — Copyright (c) VIbedeck Team
+VIbedeck — Developer: Momin Nasir
 Licensed under the GNU General Public License v3.0 (GPL-3.0).
 
 Upstream Attribution:
-- OpenTube by Masthan Valli (@Masthan008) — https://github.com/Masthan008/OpenTube
 - Flow by A-EDev and all original contributors
 
 --------------------------------------------------------------------------------

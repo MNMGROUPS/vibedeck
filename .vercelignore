@@ -1,0 +1,4 @@
+# Ignore Android/repo files and upload only the static website and Vercel config
+/*
+!vercel.json
+!website/

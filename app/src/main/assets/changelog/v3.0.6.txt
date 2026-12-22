@@ -4,8 +4,8 @@ DATE: 2026-11-17
 STATUS: stable
 
 HIGHLIGHTS
-- OpenTube Rebrand: Initial independent release by Masthan Valli (@Masthan008)
+- OpenTube Rebrand: Initial independent release
 - Human-Crafted Brand Identity: Crimson red OpenTube logo, vector adaptive icons, and full Material 3 dynamic styling
-- Independent Updates: Direct GitHub releases integration (Masthan008/OpenTube) and new OpenTube Web landing page
+- Independent Updates: Direct GitHub releases integration and new web landing page
 - Universal Compatibility: RSA 4096-bit production keystore with universal CPU architecture support
 - Privacy & Local Control: Zero tracking, no telemetry, on-device recommendations, and encrypted device sync

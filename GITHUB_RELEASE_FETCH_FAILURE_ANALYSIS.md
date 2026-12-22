@@ -26,7 +26,7 @@ This means network/TLS/time-out errors, GitHub API errors (including rate limits
 
 ### 2. API URL looks old but matches this checkout — not a confirmed root cause
 
-Both configured URLs use `Masthan008/OpenTube`, which matches this checkout's `origin` remote. Changing the owner/path based only on its appearance would be speculative. I could not successfully verify the live API response from this environment.
+Both configured URLs used the legacy upstream repository slug matching the pre-fork checkout remote (since updated to `MNMGROUPS/vibedeck`). I could not successfully verify the live API response from this environment.
 
 ### 3. Existing tests cover parsing and asset selection, not the HTTP fetch boundary — confirmed
 

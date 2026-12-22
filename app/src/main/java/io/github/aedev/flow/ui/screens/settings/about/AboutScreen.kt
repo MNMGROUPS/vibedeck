@@ -52,7 +52,7 @@ import io.github.aedev.flow.ui.screens.settings.index.DestinationIndex
 private enum class AboutDialog { CHANGELOG, DEVICE, NOTICES }
 
 private const val GITHUB_URL = "https://github.com/MNMGROUPS/vibedeck"
-private const val UPSTREAM_URL = "https://github.com/Masthan008/OpenTube"
+private const val UPSTREAM_URL = "https://github.com/A-EDev/Flow"
 private const val NEWPIPE_URL = "https://github.com/TeamNewPipe/NewPipeExtractor"
 private const val LICENSE_URL = "https://www.gnu.org/licenses/gpl-3.0.html"
 

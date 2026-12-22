@@ -2401,11 +2401,11 @@
     </plurals>
     <!-- Donations Screen -->
     <string name="support_donations_title">Support &amp; Donations</string>
-    <string name="support_flow_dev_title">Support VIbedeck &amp; Upstream</string>
-    <string name="support_flow_dev_desc">VIbedeck is free, open source (GPL-3.0), and ad-free. Direct VIbedeck funding links are not yet configured; you can still support the upstream creator below.</string>
+    <string name="support_flow_dev_title">Support VIbedeck</string>
+    <string name="support_flow_dev_desc">VIbedeck is free, open source (GPL-3.0), and ad-free. Direct funding links are not yet configured.</string>
     <string name="support_flow_open_collective">Support VIbedeck on Open Collective</string>
     <string name="support_flow_patreon">Support VIbedeck on Patreon</string>
-    <string name="support_upstream_author">Sponsor upstream author (@Masthan008)</string>
+    <string name="support_upstream_author">Sponsor upstream author</string>
     <string name="thank_you_support_message">Thank you for your support! ❤️</string>
     <string name="address_copied_toast">Address copied to clipboard</string>
     <string name="donation_address_clip_label">Donation Address</string>
@@ -2419,8 +2419,8 @@
     <string name="donation_prompt_later">Maybe later</string>
     <string name="donation_prompt_never">Don\'t show again</string>
     <!-- About Screen -->
-    <string name="about_creator">Maintainer</string>
-    <string name="about_creator_name">VIbedeck Team</string>
+    <string name="about_creator">Developer</string>
+    <string name="about_creator_name" translatable="false">Momin Nasir</string>
     <string name="about_website">Website</string>
     <string name="about_website_address">Local web portal (/website)</string>
     <string name="about_reddit">Reddit</string>
@@ -2429,7 +2429,7 @@
     <string name="newpipe_extractor_title">NewPipe Extractor</string>
     <string name="newpipe_extractor_credit">Where VIbedeck\'s YouTube extraction began</string>
     <string name="about_upstream_title">Upstream attribution</string>
-    <string name="about_upstream_credit">OpenTube by Masthan Valli (@Masthan008) &amp; Flow by A-EDev</string>
+    <string name="about_upstream_credit">Flow by A-EDev &amp; Contributors</string>
     <string name="about_license">License</string>
     <string name="about_notices">Open source notices</string>
     <string name="about_notices_summary">Word lists and code from other projects</string>
@@ -5184,7 +5184,7 @@
     <string name="settings_changelog_all_releases">All releases on GitHub</string>
     <string name="settings_changelog_expand">Show changes</string>
     <string name="settings_changelog_collapse">Hide changes</string>
-    <string name="settings_creator_role">Maintainers of VIbedeck (GPL-3.0)</string>
+    <string name="settings_creator_role">Developer of VIbedeck (GPL-3.0)</string>
     <string name="device_info_section_device">Device</string>
     <string name="device_info_section_system">System</string>
     <string name="device_info_section_display">Display</string>

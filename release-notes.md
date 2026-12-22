@@ -2,7 +2,7 @@
 
 **Release date:** 2026-12-11
 **Status:** Stable
-**Developer:** Masthan Valli ([@Masthan008](https://github.com/Masthan008))
+**Developer:** Momin Nasir ([MNMGROUPS/vibedeck](https://github.com/MNMGROUPS/vibedeck))
 
 Welcome to **OpenTube v3.3.0**!
 This major update brings all upstream Flow animations, gestures, player enhancements, music player modes, QuackJS on-device stream decoding, SABR PO tokens, and battery/memory optimizations together with OpenTube's **Share Together**, **Origin Island**, **OpenAnimation**, Android TV support, and permanent release signing.
